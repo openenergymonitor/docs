@@ -18,12 +18,13 @@ Welcome to the OpenEnergyMonitor guide!
    :caption: Main System:
    
    emonPi3/Tx6 <emonpi3/index>
-   emonTH2 <emonth2/index>
+   emonTH3 <emonth3/index>
 
 .. toctree::
    :maxdepth: 2
    :caption: Older Hardware:
 
+   emonTH2 <emonth2/index>
    emonPi2 <emonpi2/index>
    emonPi1 <emonpi/index>
    emonTx5 <emontx5/index>
