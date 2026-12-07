@@ -2,6 +2,18 @@
 
 A Definitive List of Resources for OpenEnergyMonitor Hardware, Firmware and Software
 
+**emonTH3**
+  - {doc}`Documentation </emonth3/index>`
+  - [Hardware files](https://github.com/openenergymonitor/emonth3)
+  - [Firmware](https://github.com/openenergymonitor/emonTH-fw)
+  - [Bootloader](https://github.com/openenergymonitor/bootloader_uart_saml10/)
+
+
+**emonPi3/emonTx6**
+  - {doc}`Documentation </emonpi3/index>`
+  - [Hardware files](https://github.com/openenergymonitor/emon32)
+  - [Firmware](https://github.com/openenergymonitor/emon32-fw)
+
 **emonPi2**
 
   - {doc}`Documentation </emonpi2/index>`
