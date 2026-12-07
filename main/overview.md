@@ -85,20 +85,21 @@ OpenEnergyMonitor has developed and evolved different hardware solutions over ti
 
 ## RF Compatibility Overview
 
-OpenEnergyMonitor devices communicate over sub-GHz ISM radio bands using two core compatibility layers: **radio packet format** (firmware protocol) and **exact center frequency** (especially within the 433 MHz band). Two devices must match on **both**—as well as Network Group (default `210`)—to exchange data.
+OpenEnergyMonitor devices communicate over sub-GHz ISM radio bands using two core compatibility layers: **radio packet format** (firmware protocol) and **exact center frequency** (especially within the 433 MHz band). Transmitter and receiver devices must match on **both**, as well as Network Group (default `210`) to exchange data.
 
 ### Hardware Compatibility Table
 
 | Hardware Device | RF Transceiver | Default Format | Other Supported Formats | Default Frequency | Frequency Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **emonTH3** | RFM69CW | LowPowerLabs (LPL) | None (LPL only) | **433.92 MHz** | Supports `433.00 MHz` legacy compatibility mode via serial command `x1` |
 | **emonPi3 / emonTx6** | RFM69CW | LowPowerLabs (LPL) | None (LPL only) | **433.92 MHz** | Supports `433.00 MHz` legacy compatibility mode via serial command `x1` |
 | **emonPi2 / emonTx5** | RFM69CW | LowPowerLabs (LPL) | JeeLib Native (via custom firmware) | **433.00 MHz** | Firmware update available to shift to **433.92 MHz** to match emonPi3/Tx6 |
 | **emonTx4** | RFM69CW | LowPowerLabs (LPL) | JeeLib Native, JeeLib Classic | **433.00 MHz** | Firmware update available for **433.92 MHz**; hardware bands: 433 / 868 / 915 MHz |
+| **emonTH2** | RFM69CW | JeeLib Classic | LowPowerLabs (LPL), JeeLib Native | **433.00 MHz** | LPL firmware available for both `433.00 MHz` and `433.92 MHz` |
 | **emonBase V2 (RFM69SPI)** | RFM69CW (SPI) | LowPowerLabs (LPL) | JeeLib Classic (not supported) | **433.00 MHz** / **433.92 MHz** | Uses `freqBand = 49` (433.92 MHz) or `43` (433.00 MHz) in emonHub SPI interfacer |
 | **emonBase (RFM69Pi)** | RFM69CW | JeeLib Classic | LowPowerLabs (LPL), JeeLib Native | **433.00 MHz** | Reflashable via emonCMS Admin UI; requires updated LPL firmware for 433.92 MHz |
 | **emonPi (Original)** | RFM69CW | JeeLib Classic (Discrete) | LowPowerLabs (LPL), JeeLib Native (CM firmware) | **433.00 MHz** | Continuous Monitoring (`emonPi_CM`) firmware drops JeeLib Classic support |
 | **emonTx V3.2 / V3.4** | RFM69CW | JeeLib Classic | LowPowerLabs (LPL), JeeLib Native | **433.00 MHz** | Hardware variants also exist for 868 MHz and 915 MHz |
-| **emonTH V2** | RFM69CW | JeeLib Classic | LowPowerLabs (LPL), JeeLib Native | **433.00 MHz** | LPL firmware available for both `433.00 MHz` and `433.92 MHz` |
 | **emonTx V2 / Shield / GLCD** | RFM12B or RFM69CW | JeeLib Classic | JeeLib Native (RFM69CW only) | **433.00 MHz** | **RFM12B** chips are locked to JeeLib Classic and cannot run LPL or Native |
 
 ---
