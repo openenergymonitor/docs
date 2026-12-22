@@ -6,7 +6,7 @@ The units below can be configured to work for a variety of applications. The sys
 
 ## Current system 
 
-![image](image/system-overview-flow.jpeg)
+![image](img/system-overview-flow.jpeg)
 
 <a class="btn" href="https://shop.openenergymonitor.com">Buy in Shop</a>
 
