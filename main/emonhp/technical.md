@@ -1,0 +1,205 @@
+# Technical guide: emonHP software
+
+This page is for technical users who want to look after the emonHP software themselves: rebuild an emonHP from a standard emonSD image, change its emonHub configuration, or set meter addresses. If you'd rather we look after it, you don't need any of this: contact us and we'll set it up remotely.
+
+```{note}
+This guide is for the emonHP with USB M-Bus and RS485 readers, built on emonPi2 hardware (the current kit). You need SSH access and to be comfortable editing configuration files on a Raspberry Pi.
+```
+
+## How the emonHP image differs from emonSD
+
+The emonHP runs a standard emonSD image with a few changes. Updates, emoncms, emonHub and the backup module all work the same way.
+
+| | emonHP image | Standard emonSD download |
+|---|---|---|
+| emonHub configuration | `emonhp.default.emonhub.conf`: M-Bus heat meter, Modbus electricity meter, DHW input, emoncms.org posting | The emonPi3 default (`emonpi3.default.emonhub.conf`) |
+| Factory default emonHub config (restored by `factoryreset`) | The emonHP config | The emonPi3 config |
+| Boot configuration (`config.txt`) | emonPi2 hardware: one-wire on GPIO17 | emonPi3 hardware: GPIO17 held low, one-wire on GPIO27 and GPIO22 |
+| M-Bus tools | `libmbus` built and installed (`mbus-serial-scan` and friends), and `~/emonhp-utils` | Not included (the usefulscripts M-Bus tools below are in both) |
+| Set up when we provision a kit | emoncms.org API key, meter addresses, local Emoncms login, WiFi if supplied, remote support access | Nothing: you register your own local account |
+| Unchanged | emonSD version file and updates, hostname, SSH disabled until enabled, WiFi access point, emonPi LCD | |
+
+Remote support access and our provisioning are only on kits we set up. On a self-built image we can still help on the forum, but we can't log in to check or fix it remotely.
+
+## Before you start: save your settings
+
+If you are reflashing an emonHP we supplied, save its emonHub configuration first. It holds your emoncms.org API key and meter addresses:
+
+```
+sudo cp /etc/emonhub/emonhub.conf ~/emonhub.conf.emonhp-backup
+```
+
+Copy it off the Pi (for example with `scp`), or copy the text from **Setup > EmonHub > Edit config** in the local Emoncms. To keep local data as well, make a backup with the {doc}`backup module </emoncms/import>`.
+
+## Converting a standard emonSD image
+
+### 1. Flash the image
+
+Download the latest image from the {doc}`emonSD download page </emonsd/download>` and flash it as described there. Enable SSH by creating an empty file named `ssh` on the boot partition, or with a long press of the LCD button. Log in as `pi` (default password `emonsd`) and change the password with `passwd`.
+
+### 2. Set the boot configuration for emonPi2 hardware
+
+Current emonSD images are set up for emonPi3, which holds GPIO17 low and uses GPIO27 and GPIO22 for one-wire. On the emonHP, GPIO22 is the DHW status input and one-wire temperature sensors are on GPIO17, so change `config.txt` to the emonPi2 settings:
+
+```
+sudo sed -i -e '/^# emonSD: emonPi3 only/d' -e '/^gpio=17=op,dl/d' -e '/^dtoverlay=w1-gpio/d' /boot/firmware/config.txt
+echo "dtoverlay=w1-gpio,gpiopin=17" | sudo tee -a /boot/firmware/config.txt
+sudo reboot
+```
+
+Check the end of the file afterwards with `tail /boot/firmware/config.txt`: the new line should be in the `[all]` section.
+
+### 3. Install the emonHP emonHub configuration
+
+Copy in the emonHP default and save it as the factory default, so `factoryreset` restores it rather than the emonPi3 config:
+
+```
+sudo cp /opt/openenergymonitor/emonhub/conf/emonhp.default.emonhub.conf /etc/emonhub/emonhub.conf
+sudo sed -i "s/loglevel = DEBUG/loglevel = WARNING/" /etc/emonhub/emonhub.conf
+sudo cp /etc/emonhub/emonhub.conf /etc/emonhub/emonhub.conf.factory
+sudo chmod 666 /etc/emonhub/emonhub.conf
+sudo systemctl restart emonhub
+```
+
+Then, in the local Emoncms (**Setup > EmonHub > Edit config**), or from your backup:
+
+- set `apikey` in `[[emoncmsorg]]` to the **write API key** of your emoncms.org account (on its **My Account** page), or set `senddata = 0` if you only want to log locally
+- set the meter addresses to match your meters (see [emonHub configuration](#emonhub-configuration))
+
+Check **Setup > EmonHub > View log** for errors, and **Inputs** for data arriving.
+
+### 4. Set up Emoncms and the My Heatpump app
+
+On first visit to the local Emoncms, register an account: the first account becomes the administrator. Inputs appear under these nodes:
+
+| Node | Inputs | Source |
+|---|---|---|
+| `heatpump` | `electric_Power`, `electric_Energy` | SDM120 electricity meter |
+| `heatpump` | `heatmeter_...` (names depend on the meter: power, energy, flow and return temperatures, flow rate) | M-Bus heat meter |
+| `gpio` | `pin15` | DHW status input |
+| `sensors` | one per sensor | One-wire temperature sensors, e.g. hot water cylinder |
+
+Log each input you want to a feed, on emoncms.org, locally or both, using the default My Heatpump feed names so the app finds them: `heatpump_elec`, `heatpump_elec_kwh`, `heatpump_heat`, `heatpump_heat_kwh`, `heatpump_flowT`, `heatpump_returnT`, `heatpump_flowrate` and `heatpump_dhw`. The full list is on the {doc}`Apps page </emoncms/apps>`. Then add the **My Heatpump** app.
+
+### 5. Optional: M-Bus tools from libmbus
+
+The emonHP image includes `libmbus`, whose `mbus-serial-scan` and `mbus-serial-request-data` tools are handy for finding and reading M-Bus meters. To add them to a standard image:
+
+```
+sudo apt-get install -y build-essential autoconf automake libtool libltdl-dev
+git clone https://github.com/rscada/libmbus.git ~/libmbus
+cd ~/libmbus && ./build.sh && sudo make install && sudo ldconfig
+```
+
+The Python tools in usefulscripts (below) do most of the same jobs without this.
+
+## emonHub configuration
+
+The emonHP configuration is in the emonHub repository at [conf/emonhp.default.emonhub.conf](https://github.com/openenergymonitor/emonhub/blob/master/conf/emonhp.default.emonhub.conf). Its interfacers:
+
+| Interfacer | Reads | Notes |
+|---|---|---|
+| `[[emoncmsorg]]` | | Posts all inputs to emoncms.org every 30 s. Needs your write API key. |
+| `[[SDM120]]` | SDM120 electricity meter(s) over Modbus RS485, 9600 baud | `device = /dev/ttyACM*` matches the USB RS485 reader. One `[[[[[name]]]]]` block per meter, each with its own `address`. |
+| `[[MBUS]]` | Heat meter(s) over M-Bus, 2400 baud | Finds the USB M-Bus reader by USB ID (`device_vid = 1659`, `device_pid = 9123`). One block per meter with its `address` and `type`. |
+| `[[digital]]` | DHW status input | `pins = 15` (physical pin 15, GPIO22), inverted so 1 means hot water. |
+| `[[SPI]]` | emonPi2 RFM69 radio | For wireless sensors such as an emonTH room sensor. |
+| `[[MQTT]]` | | Passes inputs to the local Emoncms. |
+| `[[DS18B20]]` | One-wire temperature sensors on GPIO17 | Node `sensors`. |
+
+Read intervals are 10 s. Meter types, registers and other options are covered in the {doc}`emonHub interfacers guide </emonhub/emonhub-interfacers>`.
+
+### Adding a second electricity meter
+
+Each meter needs its own Modbus ID (see [Meter tools](#meter-tools)). Add a second block under `[[[[meters]]]]` in `[[SDM120]]`:
+
+```
+            [[[[meters]]]]
+                [[[[[electric]]]]]
+                    address = 1
+                    registers = 12, 72
+                    names = Power, Energy
+                    precision = 1, 3
+                [[[[[electric2]]]]]
+                    address = 2
+                    registers = 12, 72
+                    names = Power, Energy
+                    precision = 1, 3
+```
+
+The inputs are `electric2_Power` and `electric2_Energy`. To include both meters in `heatpump_elec`, add one input to the other in the input processing (or log them separately and combine them with the post-processing module). Several SDM120 meters need emonHub 2.3.4 or later.
+
+### Adding a second heat meter
+
+Wire it to the same M-Bus reader, give it a different M-Bus address and add a block under `[[MBUS]]`:
+
+```
+            [[[[meters]]]]
+                [[[[[heatmeter]]]]]
+                    address = 1
+                    type = standard
+                [[[[[heatmeter2]]]]]
+                    address = 2
+                    type = standard
+```
+
+### Pinning the reader by its serial number
+
+Matching readers by `ttyACM*` or USB ID is fine with one of each. If you add more USB serial devices, pin each interfacer to its reader's `/dev/serial/by-id/` path, which doesn't change between reboots. These usefulscripts do it for you, showing the change and keeping a backup of the old config before restarting emonHub:
+
+```
+/opt/emoncms/modules/usefulscripts/mbus/set_emonhub_mbus_device.sh
+/opt/emoncms/modules/usefulscripts/modbus/set_emonhub_modbus_device.sh
+```
+
+They look for one Prolific M-Bus reader and the CH34x (`1a86`) RS485 reader respectively, and stop if they find none or more than one.
+
+## Meter tools
+
+The [usefulscripts](https://github.com/emoncms/usefulscripts) repository, already installed on emonSD at `/opt/emoncms/modules/usefulscripts`, has scripts for checking meters and setting their addresses.
+
+```{important}
+Stop emonHub before running these, as only one program can use a reader at a time: `sudo systemctl stop emonhub`. Start it again afterwards with `sudo systemctl start emonhub`.
+```
+
+On the emonHP the M-Bus reader is normally `/dev/ttyUSB0` and the RS485 reader `/dev/ttyACM0`. List them with `ls /dev/serial/by-id/`.
+
+### M-Bus (heat meters): `usefulscripts/mbus`
+
+Run them from that folder. Most read the serial port, baud rate and address from `config.ini` if present (copy `example.config.ini`), or ask for them.
+
+```
+cd /opt/emoncms/modules/usefulscripts/mbus
+python3 mbus_scan.py
+```
+
+| Script | Use |
+|---|---|
+| `mbus_scan.py` | Checks every primary address (0 to 253) and lists the ones that answer. Takes about 4 minutes. |
+| `mbus_check_address.py` | Checks whether a meter answers at one address. |
+| `mbus_set_address.py` | Changes a meter's primary address (asks for the current one, default 254, the broadcast address, which works with only one meter connected). |
+| `mbus_set_baud.py` | Changes a meter's baud rate (e.g. from 4800 to the 2400 emonHub expects). |
+| `mbus_request_data_5b.py`, `mbus_request_data_7b.py` | Request a data frame and print the decoded records, useful for seeing what a meter reports. Some meters (e.g. Sontex 789) switch between data modes with these: see [Extra config for Sontex 789 & Supercal5](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#extra-config-for-sontex-789-supercal5). |
+| `mbus_set_page.py` | Selects the data page on meters that have several. |
+| `mbus_app_reset.py` | Sends an application reset. |
+| `set_emonhub_mbus_device.sh` | Pins the `[[MBUS]]` interfacer to the reader's by-id path (see above). |
+
+With libmbus installed, `mbus-serial-scan -b 2400 /dev/ttyUSB0` does the same as `mbus_scan.py`.
+
+Many meters can also show or set their M-Bus address from their own display menu: see the meter's manual.
+
+### Modbus (electricity meters): `usefulscripts/modbus`
+
+```
+cd /opt/emoncms/modules/usefulscripts/modbus
+python3 scan.py
+python3 sdm120_set_address.py
+```
+
+| Script | Use |
+|---|---|
+| `scan.py` | Looks for SDM120 meters at IDs 1 to 100 on `/dev/ttyACM0` at 9600 baud and prints each one's voltage. Edit `PORT` at the top if your reader is elsewhere. |
+| `sdm120_set_address.py` | Changes an SDM120's Modbus ID: asks for the port, current ID and new ID, checks the meter answers, asks for confirmation, then checks it answers at the new ID. If it doesn't, power-cycle the meter and scan again. |
+| `set_emonhub_modbus_device.sh` | Pins the Modbus interfacer(s) to the reader's by-id path (see above). |
+
+New SDM120 meters all ship with ID 1, so when you add a meter, connect it on its own first, change its ID, then connect it to the bus with the others. The ID can also be set with the SDM120's front button: see its user manual.

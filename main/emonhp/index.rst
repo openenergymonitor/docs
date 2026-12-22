@@ -9,3 +9,4 @@ emonHP heat pump monitor
    install.md
    setup.md
    troubleshooting.md
+   Technical guide <technical.md>

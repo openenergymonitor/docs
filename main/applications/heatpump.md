@@ -82,6 +82,7 @@ The COP of a heat pump can be measured by measuring the heat output in addition 
 <!--- Using the analog input on a EmonTx or EmonPi to interface with an analog voltage output from a Grundfos or Sika Vortex Flow Meter-->
 - Using our [MBUS to USB](https://shop.openenergymonitor.com/m-bus-to-usb-converter/) reader that plugs into a EmonPi or EmonBase. Setup and emonhub interfacer configuration documentation is available here: [M-Bus Reader for Heat meters](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-heat-meters).
 - [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#sdm120-and-sdm230-single-phase)
+- Tools for scanning for M-Bus and Modbus meters and setting their addresses, and the emonHP emonHub configuration, are covered in the {doc}`emonHP technical guide </emonhp/technical>`.
 - Please read our guide on selecting the right heat meter, available in our heat pump monitor github repository here: [Github: Guide to selecting the right heat meter](https://github.com/openenergymonitor/HeatpumpMonitor/blob/master/selectingheatmeter.md)
 
 **We recommend using the Modbus SDM120 electricity meter** rather than the MBUS variant. We have found the Modbus version to be more reliable for this electricity meter.
