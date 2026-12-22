@@ -67,6 +67,10 @@ The EmonTx and EmonPi units both support temperature sensing using one-wire DS18
 
 [**Purchase Level 3 Heat Pump Monitoring Bundle**](https://shop.openenergymonitor.com/level-3-heat-pump-monitoring-bundle/)
 
+```{tip}
+The **emonHP** bundle is a pre-configured level 3 system with MID heat and electricity meters. See the {doc}`emonHP guide </emonhp/overview>` for choosing meters, installation and troubleshooting.
+```
+
 ```{image} img/heatpump/config/hpmon_config_emonpi_ct_mbus.png
 :width: 300px
 :align: right

@@ -19,6 +19,7 @@ Welcome to the OpenEnergyMonitor guide!
    
    emonPi3/Tx6 <emonpi3/index>
    emonTH3 <emonth3/index>
+   emonHP heat pump monitor <emonhp/index>
 
 .. toctree::
    :maxdepth: 2

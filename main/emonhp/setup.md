@@ -1,0 +1,66 @@
+# Setup, data and accounts
+
+## WiFi
+
+Wired Ethernet is more reliable and is recommended. If you gave us WiFi details when ordering, the emonHP connects automatically. Otherwise, or to change networks (for example after getting a new router):
+
+1. Press the top button on the emonHP repeatedly until the LCD shows **Enable WiFi AP?**, then press and hold the button for 5 seconds to start the access point.
+2. On a phone, tablet or computer, connect to the WiFi network **emonPi** with the password **emonpi2016**.
+3. The captive portal should open the emonPi network page (if it doesn't, browse to http://192.168.42.1).
+4. Select **Connect to WiFi network**, choose your network, enter its password and select **Connect**.
+5. After a few moments it should show **Connected**. The WiFi status is also shown on the LCD: press the button to step through the pages.
+
+If you are already connected to the access point and see the Emoncms login page instead, log in with the local login below and open **Network** from the menu.
+
+## Local login
+
+The emonHP runs its own copy of Emoncms, which you don't normally need: the data goes to emoncms.org. If we ask you to check something locally, use:
+
+- Address: http://emonhp.local (or the IP address shown on the LCD)
+- Username: `emonhp`
+- Password: `emonhp`
+
+## Viewing your data
+
+The emonHP posts to the emoncms.org account named when the kit was ordered. Data logging on emoncms.org is included for 10 years.
+
+- **Scan the QR code** on the emonHP to open the My Heatpump dashboard without logging in.
+- Or log in at [emoncms.org](https://emoncms.org) and go to **Apps > My Heatpump**.
+
+There's nothing to set up: the inputs, feeds and app are already configured. Don't create a second emoncms.org account for the same system: the data is in the account the emonHP posts to.
+
+See an [example dashboard](https://emoncms.org/midterrace/app/view/EcodanASHP).
+
+## HeatpumpMonitor.org
+
+You can add the system to [HeatpumpMonitor.org](https://heatpumpmonitor.org) to compare its performance with other heat pumps. Log in there with the same username and password as emoncms.org, and follow the instructions to add a new system. You can choose whether the system is public.
+
+HeatpumpMonitor.org uses local weather data for the outside temperature, so it won't exactly match the heat pump's own outdoor sensor. See the {doc}`HeatpumpMonitor.org introduction </heatpumpmonitor/introduction>`.
+
+## Installers
+
+If you tell us when ordering that you're an installer, and give your HeatpumpMonitor.org username, we set the system up as a sub-account of yours, so you can see all your installs in one place. Existing systems can't be moved between accounts.
+
+The householder can view the data through the QR code or app link without a login. If they want their own login, we can give them access to the system's account: contact us with the username.
+
+## Moving in, or taking over from an installer
+
+If your installer set up the account and you'd like to log in yourself, contact us with the username (or the QR code or app link). We can register the account to your email address, then you set a password with the password reset on emoncms.org or HeatpumpMonitor.org; the same login works on both. Accounts can't be merged without losing data, so please ask us before creating a new one.
+
+Once logged in, your API keys are under **My Account**, and on HeatpumpMonitor.org you can edit the system's details and make it public or private.
+
+## Remote access and support
+
+Remote access is enabled by default so that we can check the system and change its configuration remotely, for example when adding a meter or the DHW status sensor. Ask us if you'd like it disabled.
+
+## Adding to the system later
+
+- **Another meter**: tell us when ordering that it is for an existing system and we'll set its ID; once it's connected, we update the configuration remotely.
+- **DHW status sensor**: see [DHW status sensor](install.md#dhw-status-sensor).
+- **Room temperature and humidity**: add an emonTH wireless sensor and we'll set it up remotely. Room temperature shows on the My Heatpump dashboard; humidity is logged as a feed on emoncms.org.
+
+## Support
+
+- Email: support@openenergymonitor.zendesk.com
+- Phone / WhatsApp: 01286 800870
+- Community forum: [community.openenergymonitor.org](https://community.openenergymonitor.org)
