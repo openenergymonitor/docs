@@ -28,7 +28,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'README.md', '**/README.
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 html_favicon = '_static/favicon.png'
-html_baseurl = 'https://docs.openenergymonitor.org/en/latest/'
+html_baseurl = 'https://docs.openenergymonitor.org/'
 
 html_context = {
     "display_github": True, # Integrate GitHub
