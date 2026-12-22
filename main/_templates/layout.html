@@ -11,9 +11,9 @@
   {% if pageurl %}
   <meta property="og:url" content="{{ pageurl }}" />
   {% elif pagename %}
-  <meta property="og:url" content="https://docs.openenergymonitor.org/en/latest/{{ pagename }}{{ file_suffix }}" />
+  <meta property="og:url" content="https://docs.openenergymonitor.org/{{ pagename }}{{ file_suffix }}" />
   {% endif %}
-  <meta property="og:image" content="https://docs.openenergymonitor.org/en/latest/_static/oemlogo.png" />
+  <meta property="og:image" content="https://docs.openenergymonitor.org/_static/oemlogo.png" />
   <meta property="og:image:alt" content="OpenEnergyMonitor Logo" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,6 +22,6 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ title|striptags|e }}" />
   <meta name="twitter:description" content="OpenEnergyMonitor: Open-source energy monitoring tools for understanding and reducing energy consumption." />
-  <meta name="twitter:image" content="https://docs.openenergymonitor.org/en/latest/_static/oemlogo.png" />
+  <meta name="twitter:image" content="https://docs.openenergymonitor.org/_static/oemlogo.png" />
   <meta name="twitter:image:alt" content="OpenEnergyMonitor Logo" />
 {% endblock %}
