@@ -103,9 +103,10 @@ A Definitive List of Resources for OpenEnergyMonitor Hardware, Firmware and Soft
   - [Hardware & Firmware](https://github.com/openenergymonitor/ESP8266_Relay_Board)
   - [Forum Category](https://community.openenergymonitor.org/c/hardware/wifi-relay)
 
-**Optical Pulse Sensor**
+**Optical Pulse Sensor** (no longer stocked)
 
   - [Optical Pulse Sensor Docs](https://docs.openenergymonitor.org/emonpi/pulse_counting.html)
+  - [Tespro OP-mini](https://tespro.ca/en/products/op-mini/): the sensor we used to supply, available directly
 
 **OpenEVSE**
   - [User Guide](https://docs.openenergymonitor.org/emonevse/index.html)

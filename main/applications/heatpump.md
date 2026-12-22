@@ -34,8 +34,8 @@ To install an emonTx, or emonPi follow the general setup guides here, clip the C
 It is also possible to measure the electricity consumption with modbus electricity meter e.g [SDM120](https://shop.openenergymonitor.com/sdm120-modbus-mid-45a/)
 
 - {doc}`+ Add Pulse Counting </emontx4/other_sensors>`
-- [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#reading-from-a-sdm120-single-phase-meter)
-- [Reading from electricity meters that support MBUS](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-electric-and-heat-meters)
+- [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#sdm120-and-sdm230-single-phase)
+- [Reading from electricity meters that support MBUS](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-heat-meters)
 
 ```{image} img/heatpump/config/hpmon_config_emonpi_ct_temps.png
 :width: 300px
@@ -76,8 +76,8 @@ The COP of a heat pump can be measured by measuring the heat output in addition 
 
 - A heat meter with a pulse output can be connected to either the EmonTx or the EmonPi, see:<br> {doc}`+ Add Pulse Counting </emontx4/other_sensors>`
 <!--- Using the analog input on a EmonTx or EmonPi to interface with an analog voltage output from a Grundfos or Sika Vortex Flow Meter-->
-- Using our [MBUS to USB](https://shop.openenergymonitor.com/m-bus-to-usb-converter/) reader that plugs into a EmonPi or EmonBase. Setup and emonhub interfacer configuration documentation is available here: [MBUS Reader for Electric and Heat meters](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-electric-and-heat-meters).
-- [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#reading-from-a-sdm120-single-phase-meter)
+- Using our [MBUS to USB](https://shop.openenergymonitor.com/m-bus-to-usb-converter/) reader that plugs into a EmonPi or EmonBase. Setup and emonhub interfacer configuration documentation is available here: [M-Bus Reader for Heat meters](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-heat-meters).
+- [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#sdm120-and-sdm230-single-phase)
 - Please read our guide on selecting the right heat meter, available in our heat pump monitor github repository here: [Github: Guide to selecting the right heat meter](https://github.com/openenergymonitor/HeatpumpMonitor/blob/master/selectingheatmeter.md)
 
 **We recommend using the Modbus SDM120 electricity meter** rather than the MBUS variant. We have found the Modbus version to be more reliable for this electricity meter.

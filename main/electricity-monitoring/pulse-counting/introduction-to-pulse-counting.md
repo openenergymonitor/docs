@@ -35,9 +35,13 @@ therefore, instantaneous power **P = 3600 / T** where T is the time between the 
 
 Many electricity meters do not have pulse output connections or the connections are not accessible due to restrictions imposed by the utility company. All modern meters have an optical pulse output LED. In such cases an optical sensor can be used to interface with the meter.
 
-The red pulse-output LED can be seen in the A100c picture above. To detect the pulses from the LED, you need a light sensor, such as [this one](https://shop.openenergymonitor.com/optical-utility-meter-led-pulse-sensor/). This is supplied complete with a RJ45 plug to give an easy connection to the pulse input of an emonTx or emonPi. 
+The red pulse-output LED can be seen in the A100c picture above. To detect the pulses from the LED, you need a light sensor. We used to sell one fitted with an RJ45 plug for the pulse input of an emonTx or emonPi, but we no longer stock it. It was the [OP-mini from Tespro](https://tespro.ca/en/products/op-mini/), which you can buy from them directly: check how it connects to your monitor's pulse input before ordering.
 
-Inside the sensor is a small p.c.b. carrying a photo-diode and a two-transistor amplifier-driver circuit:
+```{note}
+For whole-house electricity monitoring we now usually recommend a clip-on CT sensor around the meter's incoming cable instead of an optical sensor, as optical pickups are not always reliable.
+```
+
+Inside the sensor we supplied is a small p.c.b. carrying a photo-diode and a two-transistor amplifier-driver circuit:
 
 ![](files/optical_pulse_circuit_diagram_warrenashcroft.png)
 
