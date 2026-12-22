@@ -4,9 +4,9 @@ The OpenEnergyMonitor system has the capability to monitor electrical energy use
 
 The units below can be configured to work for a variety of applications. The system is fully open-source, both hardware and software. 
 
-% ![image](img/oemfpsystemdiagram.png)
-
 ## Current system 
+
+![image](image/system-overview-flow.jpeg)
 
 <a class="btn" href="https://shop.openenergymonitor.com">Buy in Shop</a>
 
