@@ -16,7 +16,7 @@ The emonHP runs a standard emonSD image with a few changes. Updates, emoncms, em
 | Factory default emonHub config (restored by `factoryreset`) | The emonHP config | The emonPi3 config |
 | Boot configuration (`config.txt`) | emonPi2 hardware: one-wire on GPIO17 | emonPi3 hardware: GPIO17 held low, one-wire on GPIO27 and GPIO22 |
 | M-Bus tools | `libmbus` built and installed (`mbus-serial-scan` and friends), and `~/emonhp-utils` | Not included (the usefulscripts M-Bus tools below are in both) |
-| Set up when we provision a kit | emoncms.org API key, meter addresses, local Emoncms login, WiFi if supplied, remote support access | Nothing: you register your own local account |
+| Set up when we provision a kit | emoncms.org API key, meter addresses, local Emoncms login, remote support access | Nothing: you register your own local account |
 | Unchanged | emonSD version file and updates, hostname, SSH disabled until enabled, WiFi access point, emonPi LCD | |
 
 Remote support access and our provisioning are only on kits we set up. On a self-built image we can still help on the forum, but we can't log in to check or fix it remotely.

@@ -22,7 +22,7 @@ The kit arrives configured: each meter's M-Bus or Modbus ID is already set to ma
 
 ### System condition
 
-- The system needs at least 1.2 bar pressure; 1.8 bar is recommended.
+- The system needs at least 1.0 bar pressure.
 - **Purge all the air** from the system. Air makes the meter read wrongly, typically showing zero flow and no heat, most often near the end of a hot water cycle. See {doc}`Removing air from heating systems </heatpumps/removing_air>`.
 - Heat meters are sensitive to dirt. Flush the system properly before fitting the meter.
 
@@ -72,7 +72,7 @@ The DHW status sensor tells the emonHP when the diverter valve is set to hot wat
 
 - Plug the 3-pin green terminal block into the **DHW** input on the emonHP.
 - Connect the sensor's 230 V wires to the **neutral** and the **switched live** that drives the diverter valve to hot water (usually the black or brown wire). It is usually easiest to make these connections at the same terminals on the heat pump controller.
-- For Viessmann heat pumps, see the [Viessmann DHW status wiring guide (PDF)](https://files.openenergymonitor.org/vi-dhw-status.pdf).
+- For Viessmann Vitocal 150A/100A heat pumps, see the [Viessmann DHW status wiring guide (PDF)](https://files.openenergymonitor.org/vi-dhw-status.pdf).
 
 The sensor can be added after installation: once it's connected, tell us and we'll update the configuration remotely.
 

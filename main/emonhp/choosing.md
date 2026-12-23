@@ -75,6 +75,5 @@ We need:
 - the installation postcode (used for local weather data on HeatpumpMonitor.org)
 - a new emoncms.org username for the system's account
 - whether you are the installer or the householder. Installers can have systems set up under their own account: see [Installers](setup.md#installers).
-- WiFi network name and password, if you can't use Ethernet, so we can pre-provision the WiFi.
 
 Fitting the monitor while the heat pump is being installed is easiest. Fitting it later is possible, but at least part of the system will need draining to fit the heat meter.

@@ -2,7 +2,7 @@
 
 ## WiFi
 
-Wired Ethernet is more reliable and is recommended. If you gave us WiFi details when ordering, the emonHP connects automatically. Otherwise, or to change networks (for example after getting a new router):
+Wired Ethernet is more reliable and is recommended. To connect to WiFi, or to change networks (for example after getting a new router):
 
 1. Press the top button on the emonHP repeatedly until the LCD shows **Enable WiFi AP?**, then press and hold the button for 5 seconds to start the access point.
 2. On a phone, tablet or computer, connect to the WiFi network **emonPi** with the password **emonpi2016**.
