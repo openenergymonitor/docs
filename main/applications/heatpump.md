@@ -67,6 +67,10 @@ The EmonTx and EmonPi units both support temperature sensing using one-wire DS18
 
 [**Purchase Level 3 Heat Pump Monitoring Bundle**](https://shop.openenergymonitor.com/level-3-heat-pump-monitoring-bundle/)
 
+```{tip}
+The **emonHP** bundle is a pre-configured level 3 system with MID heat and electricity meters. See the {doc}`emonHP guide </emonhp/overview>` for choosing meters, installation and troubleshooting.
+```
+
 ```{image} img/heatpump/config/hpmon_config_emonpi_ct_mbus.png
 :width: 300px
 :align: right
@@ -78,6 +82,7 @@ The COP of a heat pump can be measured by measuring the heat output in addition 
 <!--- Using the analog input on a EmonTx or EmonPi to interface with an analog voltage output from a Grundfos or Sika Vortex Flow Meter-->
 - Using our [MBUS to USB](https://shop.openenergymonitor.com/m-bus-to-usb-converter/) reader that plugs into a EmonPi or EmonBase. Setup and emonhub interfacer configuration documentation is available here: [M-Bus Reader for Heat meters](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-heat-meters).
 - [Reading from a Modbus SDM120 electricity meter using emonPi/emonBase](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#sdm120-and-sdm230-single-phase)
+- Tools for scanning for M-Bus and Modbus meters and setting their addresses, and the emonHP emonHub configuration, are covered in the {doc}`emonHP technical guide </emonhp/technical>`.
 - Please read our guide on selecting the right heat meter, available in our heat pump monitor github repository here: [Github: Guide to selecting the right heat meter](https://github.com/openenergymonitor/HeatpumpMonitor/blob/master/selectingheatmeter.md)
 
 **We recommend using the Modbus SDM120 electricity meter** rather than the MBUS variant. We have found the Modbus version to be more reliable for this electricity meter.
