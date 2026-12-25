@@ -1,16 +1,16 @@
 # Hardware
 
-Since February 2025, the emonHP datalogger has been a Raspberry Pi fitted with the **emonHP mini interface board**, in the emonHP-branded aluminium enclosure. The board is open hardware: its KiCad design files, Gerbers and assembly files are on GitHub at [openenergymonitor/emonhp_v1](https://github.com/openenergymonitor/emonhp_v1).
+Since February 2025, the emonHP datalogger has been a Raspberry Pi 4 fitted with the **emonHP mini interface board**, in the emonHP-branded aluminium enclosure. The board is open hardware: its KiCad design files, Gerbers and assembly files are on GitHub at [openenergymonitor/emonhp_v1](https://github.com/openenergymonitor/emonhp_v1).
 
 ```{image} img/emonhp-mini-board.jpg
 :width: 500px
 ```
 
-*The emonHP mini interface board v1.1 on its Raspberry Pi, with the OLED display fitted.*
+*The emonHP mini interface board v1.1 on its Raspberry Pi 4, with the OLED display fitted.*
 
 ## What's on the board
 
-- **Display and push button**: a small OLED display (the "LCD" in these guides) and one button, for status pages and setup such as enabling the WiFi access point.
+- **Display and push button**: a small OLED display (the "LCD" in these guides) and one button, for status pages and setup such as enabling the WiFi access point. A small microcontroller on the board shows a splash screen on the display while the Raspberry Pi boots.
 - **DHW status input**: a 3-pin terminal for the DHW status sensor.
 - **Two one-wire temperature inputs**: 3-pin terminals for DS18B20 temperature sensors, such as the optional hot water cylinder sensor.
 - **433 MHz RFM69 radio** with an SMA antenna connector, for wireless sensors such as an emonTH room temperature sensor.
