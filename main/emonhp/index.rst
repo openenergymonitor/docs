@@ -5,6 +5,7 @@ emonHP heat pump monitor
    :maxdepth: 2
 
    overview.md
+   hardware.md
    choosing.md
    install.md
    setup.md

@@ -16,7 +16,7 @@ The bundle is pre-provisioned: we set up the datalogger, meter IDs and the emonc
 
 ## What's in the kit
 
-- **emonHP datalogger**: web-connected (Ethernet or WiFi), with an LCD and push button for status and setup, four USB ports and a DHW status input.
+- **emonHP datalogger**: a Raspberry Pi with the open-source [emonHP mini interface board](hardware.md). It is web-connected (Ethernet or WiFi), with an LCD and push button for status and setup, four USB ports and a DHW status input.
 - **Heat meter** with M-Bus output, plus an **M-Bus to USB reader**.
 - **Electricity meter(s)**: SDM120 Modbus MID meters (or a three-phase meter), plus a **USB to RS485 Modbus reader**.
 - **DHW status sensor**: detects when the diverter valve is set to hot water, so space heating and hot water can be shown separately. Included as standard on current kits.
@@ -76,6 +76,6 @@ Listing your system helps others see what good heat pump installations achieve, 
 
 ## Open source
 
-The emonHP is built on open-source hardware and software: [emonPi2](https://github.com/openenergymonitor/emonpi2), [emonHub](https://github.com/openenergymonitor/emonhub), [Emoncms](https://github.com/emoncms/emoncms), the [My Heatpump app](https://github.com/emoncms/app) and [HeatpumpMonitor.org](https://github.com/openenergymonitor/heatpumpmonitor.org).
+The emonHP is built on open-source hardware and software: the [emonHP mini interface board](https://github.com/openenergymonitor/emonhp_v1), [emonHub](https://github.com/openenergymonitor/emonhub), [Emoncms](https://github.com/emoncms/emoncms), the [My Heatpump app](https://github.com/emoncms/app) and [HeatpumpMonitor.org](https://github.com/openenergymonitor/heatpumpmonitor.org).
 
 If you would rather build your own set-up from parts, see {doc}`Heat pump monitoring </applications/heatpump>`.

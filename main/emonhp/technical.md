@@ -3,7 +3,7 @@
 This page is for technical users who want to look after the emonHP software themselves: rebuild an emonHP from a standard emonSD image, change its emonHub configuration, or set meter addresses. If you'd rather we look after it, you don't need any of this: contact us and we'll set it up remotely.
 
 ```{note}
-This guide is for the emonHP with USB M-Bus and RS485 readers, built on emonPi2 hardware (the current kit). You need SSH access and to be comfortable editing configuration files on a Raspberry Pi.
+This guide is for the emonHP with USB M-Bus and RS485 readers. It applies to the current kit, built on the [emonHP mini interface board](hardware.md) since February 2025, and to earlier kits built on the emonPi2, which uses the same Raspberry Pi pins. You need SSH access and to be comfortable editing configuration files on a Raspberry Pi.
 ```
 
 ## How the emonHP image differs from emonSD
@@ -14,7 +14,7 @@ The emonHP runs a standard emonSD image with a few changes. Updates, emoncms, em
 |---|---|---|
 | emonHub configuration | `emonhp.default.emonhub.conf`: M-Bus heat meter, Modbus electricity meter, DHW input, emoncms.org posting | The emonPi3 default (`emonpi3.default.emonhub.conf`) |
 | Factory default emonHub config (restored by `factoryreset`) | The emonHP config | The emonPi3 config |
-| Boot configuration (`config.txt`) | emonPi2 hardware: one-wire on GPIO17 | emonPi3 hardware: GPIO17 held low, one-wire on GPIO27 and GPIO22 |
+| Boot configuration (`config.txt`) | emonHP board (same as emonPi2): one-wire on GPIO17 | emonPi3 hardware: GPIO17 held low, one-wire on GPIO27 and GPIO22 |
 | M-Bus tools | `libmbus` built and installed (`mbus-serial-scan` and friends), and `~/emonhp-utils` | Not included (the usefulscripts M-Bus tools below are in both) |
 | Set up when we provision a kit | emoncms.org API key, meter addresses, local Emoncms login, remote support access | Nothing: you register your own local account |
 | Unchanged | emonSD version file and updates, hostname, SSH disabled until enabled, WiFi access point, emonPi LCD | |
@@ -37,9 +37,9 @@ Copy it off the Pi (for example with `scp`), or copy the text from **Setup > Emo
 
 Download the latest image from the {doc}`emonSD download page </emonsd/download>` and flash it as described there. Enable SSH by creating an empty file named `ssh` on the boot partition, or with a long press of the LCD button. Log in as `pi` (default password `emonsd`) and change the password with `passwd`.
 
-### 2. Set the boot configuration for emonPi2 hardware
+### 2. Set the boot configuration for the emonHP board
 
-Current emonSD images are set up for emonPi3, which holds GPIO17 low and uses GPIO27 and GPIO22 for one-wire. On the emonHP, GPIO22 is the DHW status input and one-wire temperature sensors are on GPIO17, so change `config.txt` to the emonPi2 settings:
+Current emonSD images are set up for emonPi3, which holds GPIO17 low and uses GPIO27 and GPIO22 for one-wire. On the emonHP, GPIO22 is the DHW status input and one-wire temperature sensors are on GPIO17 (see the [GPIO table](hardware.md#raspberry-pi-gpio)). The emonHP board uses the same pins as the emonPi2, so change `config.txt` to the emonPi2 settings:
 
 ```
 sudo sed -i -e '/^# emonSD: emonPi3 only/d' -e '/^gpio=17=op,dl/d' -e '/^dtoverlay=w1-gpio/d' /boot/firmware/config.txt
@@ -103,7 +103,7 @@ The emonHP configuration is in the emonHub repository at [conf/emonhp.default.em
 | `[[SDM120]]` | SDM120 electricity meter(s) over Modbus RS485, 9600 baud | `device = /dev/ttyACM*` matches the USB RS485 reader. One `[[[[[name]]]]]` block per meter, each with its own `address`. |
 | `[[MBUS]]` | Heat meter(s) over M-Bus, 2400 baud | Finds the USB M-Bus reader by USB ID (`device_vid = 1659`, `device_pid = 9123`). One block per meter with its `address` and `type`. |
 | `[[digital]]` | DHW status input | `pins = 15` (physical pin 15, GPIO22), inverted so 1 means hot water. |
-| `[[SPI]]` | emonPi2 RFM69 radio | For wireless sensors such as an emonTH room sensor. |
+| `[[SPI]]` | RFM69 radio on the emonHP board | For wireless sensors such as an emonTH room sensor. `selPin = 16` and `resetPin = 24` are its physical pins (the same as the emonPi2). |
 | `[[MQTT]]` | | Passes inputs to the local Emoncms. |
 | `[[DS18B20]]` | One-wire temperature sensors on GPIO17 | Node `sensors`. |
 
