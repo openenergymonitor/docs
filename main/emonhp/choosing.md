@@ -76,7 +76,9 @@ The heat meter has flat-faced threaded ends and its temperature sensor needs a p
 
 ## Using meters you already have
 
-If you already have compatible M-Bus heat or Modbus electricity meters, order the bundle with "none" for those meters. We set up as much as we can before shipping and finish the configuration remotely once the meters are connected. Send us the meter models and their M-Bus/Modbus addresses.
+We're happy to support meters you already have, particularly if they're already installed: order the bundle with "none" for those meters, and we'll set up as much as we can before shipping and finish the configuration remotely once the meters are connected.
+
+Please get in touch before ordering to double-check compatibility: send us the meter models and their M-Bus/Modbus addresses. Existing meters often need extra support time on our side, and if the configuration turns out not to be straightforward we may need to charge for a [managed service](https://shop.openenergymonitor.com/managed-service-1-unit-vyzg/) to cover the additional time, beyond the setup included as standard with the bundle.
 
 Supported meters and their configuration are listed in the [emonHub interfacers guide](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#m-bus-reader-for-heat-meters).
 
