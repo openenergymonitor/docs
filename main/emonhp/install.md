@@ -6,6 +6,8 @@ Installing and wiring the meters and sensors should be performed by a competent 
 
 The kit arrives configured: each meter's M-Bus or Modbus ID is already set to match the emonHP. Install the parts as below; no software set-up is needed.
 
+See the [installation video](https://www.youtube.com/watch?v=r7DJMJGQJUc) for a visual overview of the hardware installation.
+
 ## Heat meter
 
 ### Location
@@ -14,11 +16,17 @@ The kit arrives configured: each meter's M-Bus or Modbus ID is already set to ma
 - Check the sticker on the meter for which pipe it goes on (usually the flow), and fit it with the **flow arrow** pointing the right way.
 - Fit the temperature sensor pocket (sensor tee) on the **other pipe**. Keep the meter and sensor away from other heat sources.
 - Larger Axioma meters (DN25 and above) have no temperature sensor in the body. They have two sensors in pockets: the **red** one on the primary **flow** and the **blue** one on the primary **return**. They can go close to the meter body, before or after it.
-- Avoid turbulence directly before or after the meter. Follow the meter manufacturer's guidance on position. In general:
+- Avoid turbulence directly before or after the meter. Follow the meter manufacturer's guidance on position (see figure below). In general:
   - fit it on a straight run, not directly after a valve (except a fully open ball valve), a pump or a double bend
   - never fit it on the inlet side of a pump
   - avoid high points where air collects
 - If the meter is fitted in a horizontal pipe, turn the meter body to about 45° rather than having it straight up or down.
+
+```{image} img/heat-meter-position.jpg
+:width: 600px
+```
+
+*Figure: the meter manufacturer's flow sensor position guidance — positions A and B are recommended.*
 
 ### System condition
 
@@ -81,7 +89,7 @@ The sensor can be added after installation: once it's connected, tell us and we'
 The emonHP must have a reliable internet connection. We recommend wired Ethernet.
 
 1. Plug the heat meter and electricity meter readers into any of the four USB ports.
-2. Connect the Ethernet cable (recommended). If you can't run a cable, a powerline Ethernet extender is the next best option; WiFi is possible (see [WiFi](setup.md#wifi)).
+2. Connect the Ethernet cable (recommended). If you can't run a cable, a [powerline Ethernet extender](https://shop.openenergymonitor.com/powerline-ethernet-extender) is the next best option; WiFi is possible (see [WiFi](setup.md#wifi)).
 3. Plug in and switch on the 5 V USB-C power supply.
 
 The LCD shows the network status; press the top button to step through the pages. Within a few minutes, data should appear in the emoncms.org account (see [Viewing your data](setup.md#viewing-your-data)). If it doesn't, see [Troubleshooting](troubleshooting.md).
