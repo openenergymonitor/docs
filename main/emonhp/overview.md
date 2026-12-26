@@ -2,9 +2,7 @@
 
 # emonHP Overview
 
-The emonHP is our level 3 heat pump monitoring bundle. It measures the electricity a heat pump uses and the heat it delivers, using MID-approved meters, so you can see its real coefficient of performance (COP). Electricity is measured to within about 1% and heat to within about 2%.
-
-It suits air-to-water air source heat pumps (ASHP) and water-to-water ground source heat pumps (GSHP).
+Pre-provisioned fully inclusive bundle for Level 3 Heat Pump Monitoring. High accuracy (1-2% MID approved) independent monitoring of all air-to-water ASHPs or water-to-water GSHPs.
 
 The bundle is pre-provisioned: we set up the datalogger, meter IDs and the emoncms.org account before it is shipped, so once it is wired in and online, data starts arriving without any further configuration.
 
