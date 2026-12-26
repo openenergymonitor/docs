@@ -32,7 +32,7 @@ Options include sensor tees and couplers for the heat meter, a DIN enclosure for
 :align: right
 ```
 
-The emonHP reads the heat meter over M-Bus and the electricity meters over Modbus every 10 seconds, and sends the readings to your emoncms.org account. From there you can see them in the **My Heatpump** dashboard available on both **emoncms.org** and **HeatpumpMonitor.org**. Data is private by default, to share publicly on the HeatpumpMonitor leaderboard, please fill in the context form and confirm that you are happy to share the data publicly.
+The emonHP reads the heat meter over M-Bus and the electricity meters over Modbus every 10 seconds, and sends the readings to your emoncms.org account. From there you can see them in the **My Heatpump** dashboard available on both **emoncms.org** and **HeatpumpMonitor.org**. Data is private by default, to share publicly on the HeatpumpMonitor leaderboard fill in the context form and confirm that you wish to share the data publicly.
 
 ## See how your heat pump is performing
 
@@ -42,7 +42,7 @@ The My Heatpump dashboard shows system temperatures, heat output, electricity us
 :width: 800px
 ```
 
-*A year of daily heat output and electricity use, with COP and outside temperature. Filter by running, space heating, hot water or cooling, and see the total heat, electricity and SCOP since the monitor was installed.*
+*A year of daily heat output and electricity use, with COP and outside temperature. Filter by running, space heating, hot water or cooling, and see the total heat, electricity and SPF since the monitor was installed.*
 
 ```{image} img/myheatpump-detail.jpg
 :width: 800px
@@ -50,7 +50,7 @@ The My Heatpump dashboard shows system temperatures, heat output, electricity us
 
 *Two days in detail: flow, return, target, room and outside temperatures with heat and electric power. Hot water cycles are shaded (from the DHW status sensor), and the COP is split into space heating and water heating for the period shown.*
 
-This level of detail makes it easy to spot cycling, high flow temperatures, long hot water runs or settings that could be improved, and to see the effect of any change you make.
+This level of detail makes it easy to spot issues such as weather compensation settings set too high, cycling on room thermostat rather than more efficient modulation amongst other settings that can be improved, and to see the effect of any change you make.
 
 ## Share and compare on HeatpumpMonitor.org
 
@@ -58,7 +58,7 @@ This level of detail makes it easy to spot cycling, high flow temperatures, long
 [HeatpumpMonitor.org](https://heatpumpmonitor.org) is our open community site for sharing real-world heat pump performance. Adding your emonHP system takes a few minutes and uses the same login as emoncms.org: see [HeatpumpMonitor.org](setup.md#heatpumpmonitororg).
 ```
 
-Over 600 monitored systems share their data on HeatpumpMonitor.org. You can compare your system with others of the same make and model, size or installer, and filter by heat pump type, metering and data coverage. The full year leaderboard only includes systems with MID heat and electricity meters, like the emonHP.
+Over 600 monitored systems share their data on HeatpumpMonitor.org. You can compare your system with others of the same make and model, size or installer, and filter by heat pump type, metering and data coverage. The standard full year leaderboard only includes systems with MID heat and electricity meters to provide more consistent comparison.
 
 ```{image} img/heatpumpmonitor-list.jpg
 :width: 800px
