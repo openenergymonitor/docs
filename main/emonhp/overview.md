@@ -16,7 +16,7 @@ The bundle is pre-provisioned: to make installation easier we set up the datalog
 
 ## What's in the kit
 
-- **emonHP datalogger**: a Raspberry Pi with the open-source [emonHP mini interface board](hardware.md). It is web-connected (Ethernet or WiFi), with an LCD and push button for status and setup, four USB ports and a DHW status input.
+- **emonHP datalogger**: a Raspberry Pi 4 with the open-source [emonHP mini interface board](hardware.md). It is web-connected (Ethernet or WiFi), with an LCD and push button for status and setup, four USB ports and a DHW status input.
 - **Heat meter** with M-Bus output, plus an **M-Bus to USB reader**.
 - **Electricity meter(s)**: SDM120 Modbus MID meters (or a three-phase meter), plus a **USB to RS485 Modbus reader**.
 - **DHW status sensor**: detects when the diverter valve is set to hot water, so space heating and hot water can be shown separately. Included as standard on current kits.
@@ -32,11 +32,11 @@ Options include sensor tees and couplers for the heat meter, a DIN enclosure for
 :align: right
 ```
 
-The emonHP reads the heat meter over M-Bus and the electricity meters over Modbus every 10 seconds, and sends the readings to your emoncms.org account. From there you can see them in the **My Heatpump** dashboard and, if you choose, share them on **HeatpumpMonitor.org**.
+The emonHP reads the heat meter over M-Bus and the electricity meters over Modbus every 10 seconds, and sends the readings to your emoncms.org account. From there you can see them in the **My Heatpump** dashboard available on both **emoncms.org** and **HeatpumpMonitor.org**. Data is private by default, to share publicly on the HeatpumpMonitor leaderboard, please fill in the context form and confirm that you are happy to share the data publicly.
 
 ## See how your heat pump is performing
 
-The My Heatpump dashboard shows heat output, electricity use and COP, from live readings down to individual heating cycles, and across a whole year. Open it by scanning the QR code on the emonHP, or from **Apps > My Heatpump** on emoncms.org.
+The My Heatpump dashboard shows system temperatures, heat output, electricity use and COP, from live readings down to individual heating cycles, and across years. Open it by scanning the QR code on the emonHP, or from **Apps > My Heatpump** on emoncms.org.
 
 ```{image} img/myheatpump-year.jpg
 :width: 800px
