@@ -58,7 +58,7 @@ This level of detail makes it easy to spot issues such as weather compensation s
 [HeatpumpMonitor.org](https://heatpumpmonitor.org) is our open community site for sharing real-world heat pump performance. Adding your emonHP system takes a few minutes and uses the same login as emoncms.org: see [HeatpumpMonitor.org](setup.md#heatpumpmonitororg).
 ```
 
-Over 600 monitored systems share their data on HeatpumpMonitor.org. You can compare your system with others of the same make and model, size or installer, and filter by heat pump type, metering and data coverage. The standard full year leaderboard only includes systems with MID heat and electricity meters to provide more consistent comparison.
+Over 600 monitored systems share their data on HeatpumpMonitor.org. You can compare your system with others of the same make and model, size or installer, and filter by heat pump type, metering and data coverage.
 
 ```{image} img/heatpumpmonitor-list.jpg
 :width: 800px

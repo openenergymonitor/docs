@@ -1,22 +1,31 @@
 # Choosing meters and options
 
-Choose the meters when ordering, so we can set them up before shipping. If you're unsure, send us the heat pump make and model, its rated output (kW), whether the supply is single- or three-phase, and a schematic if you have one: we can mark up where the meters go.
-
 ## How many electricity meters?
 
-Every circuit that powers part of the heat pump system needs its own meter, so that the COP includes everything the heat pump uses.
+The number of meters you need depends on the measurement boundary you want to achieve: which parts of the heat pump system's electricity use are included in the COP. The boundaries, defined by SEPEMO (Seasonal Performance factor and Monitoring for heat pump systems), are:
 
-| Set-up | Meters |
+- **H1**: the heat pump compressor only
+- **H2**: the compressor plus the source fan(s) or brine pump(s)
+- **H3**: H2 plus auxiliary energy such as backup or immersion heaters
+- **H4**: H3 plus building circulation pump(s) or fans
+
+We recommend the **H4 boundary**, which counts everything the heat pump system uses and so gives the most representative COP/SPF. It is the boundary we use for fleet performance analysis on [HeatpumpMonitor.org](https://heatpumpmonitor.org).
+
+A single meter can cover multiple circuits within your chosen boundary, apart from immersion heater or backup heater circuits, which ideally need their own dedicated meter so that the heat they deliver can be attributed correctly:
+
+| Meters | Set-up |
 |---|---|
-| Outdoor unit only, with the circulation pump inside the outdoor unit | 1 |
-| Indoor control unit or circulation pump(s) on a separate circuit (e.g. NIBE, Samsung, Mitsubishi, or a secondary pump) | 2 |
-| Also a separately fed booster or immersion heater that you want counted (e.g. some Daikin and Viessmann units) | 3 |
-| Three-phase heat pump | 1 three-phase meter |
-| Cascade (two or more outdoor units) | One per outdoor unit, plus one for shared controls or pumps: contact us |
+| 1 | Outdoor unit only, circulation pump inside the outdoor unit, immersion heater not in use |
+| 2 | Indoor control unit or circulation pump(s) on a separate circuit (e.g. NIBE, Samsung, Mitsubishi, or a secondary pump) |
+| 3 | Also a separately fed booster or immersion heater that you want counted (e.g. some Daikin and Viessmann units) |
+| 1 three-phase meter | Three-phase heat pump |
+| One per outdoor unit, plus one for shared controls or pumps: contact us | Cascade (two or more outdoor units) |
 
 One shared meter on a multi-unit site only gives a combined COP.
 
-The standard meter is the SDM120 Modbus MID meter (45 A, single phase). We recommend the Modbus version of the SDM120 rather than the M-Bus version, which we have found less reliable.
+Some heat pumps have indoor controls with a minimal power draw, so whether they are included in the metering makes little difference to the COP. On the Vaillant aroTHERM, for example, the indoor controller draws only 1–2 W in normal running, and its biggest internal load is the 9 W 3-port valve opened during hot water cycles, about 9 Wh per day ([forum measurements](https://community.openenergymonitor.org/t/vaillant-inbuilt-monitoring-vs-mid-meters/24230?page=2)). Leaving these unmetered typically changes annual SPF by only about 0.02–0.03 (under 1%), well within the metering error of the MID electricity and heat meters. It matters more on models where the indoor unit also powers the primary circulation pump, or where there are multiple pumps.
+
+The standard meter is the SDM120 Modbus MID meter (45 A, single phase). We use the Modbus version of the SDM120 rather than the M-Bus version as we found this to be more reliable.
 
 ## Which heat meter?
 
@@ -29,7 +38,7 @@ Use an inline heat meter: clamp-on (ultrasonic strap-on) meters are not accurate
 | Axioma DN32 | above 17 kW |
 | Sontex 789 DN20 (glycol) | up to about 7 kW, glycol systems |
 
-Hydraulic separation (a buffer or low-loss header) can allow a smaller meter on the heat pump side. Check the pressure drop at your design flow rate with the [heat meter pressure drop calculator](https://openenergymonitor.org/tools/heatmeter_pressure_drop), and see the [guide to selecting a heat meter](https://github.com/openenergymonitor/HeatpumpMonitor/blob/master/selectingheatmeter.md).
+Hydraulic separation (a buffer or low-loss header) can allow a smaller meter on the heat pump side. Check the pressure drop at your design flow rate with the [heat meter pressure drop calculator](https://openenergymonitor.org/tools/heatmeter_pressure_drop).
 
 If the hot water has its own outlet from the heat pump and you want it metered separately, add a second heat meter. Both can share the one M-Bus reader.
 
