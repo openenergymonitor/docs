@@ -24,16 +24,18 @@ The emonHP runs its own copy of Emoncms, which you don't normally need: the data
 
 The emonHP posts to the emoncms.org account named when the kit was ordered. Data logging on emoncms.org is included for 10 years.
 
-- **Scan the QR code** on the emonHP to open the My Heatpump dashboard without logging in.
-- Or log in at [emoncms.org](https://emoncms.org) and go to **Apps > My Heatpump**.
+- **Scan the QR code** on the emonHP to open your My Heatpump dashboard on [HeatpumpMonitor.org](https://heatpumpmonitor.org) without logging in.
+- Or log in at [emoncms.org](https://emoncms.org) and go to **Apps > My Heatpump**, or log in at [HeatpumpMonitor.org](https://heatpumpmonitor.org) with the same username and password.
 
-There's nothing to set up: the inputs, feeds and app are already configured. Don't create a second emoncms.org account for the same system: the data is in the account the emonHP posts to.
+There's nothing to set up: the inputs, feeds, app and HeatpumpMonitor.org dashboard are already configured. Don't create a second account for the same system: the data is in the account the emonHP posts to, and the same login works on both emoncms.org and HeatpumpMonitor.org.
 
-See an [example dashboard](https://emoncms.org/midterrace/app/view/EcodanASHP).
+See an [example dashboard](https://heatpumpmonitor.org/dashboard?id=748).
 
 ## HeatpumpMonitor.org
 
-You can add the system to [HeatpumpMonitor.org](https://heatpumpmonitor.org) to compare its performance with other heat pumps. Log in there with the same username and password as emoncms.org, and follow the instructions to add a new system. You can choose whether the system is public.
+We add your system to [HeatpumpMonitor.org](https://heatpumpmonitor.org) as standard, as a private dashboard, so you can compare its performance with other heat pumps. Log in with the same username and password as emoncms.org.
+
+The system is private by default. To contribute it to the open dataset and show it on the public list, fill in the context form on HeatpumpMonitor.org and confirm that you agree to make the data public.
 
 HeatpumpMonitor.org uses local weather data for the outside temperature, so it won't exactly match the heat pump's own outdoor sensor. See the {doc}`HeatpumpMonitor.org introduction </heatpumpmonitor/introduction>`.
 
@@ -47,7 +49,7 @@ The householder can view the data through the QR code or app link without a logi
 
 If your installer set up the account and you'd like to log in yourself, contact us with the username (or the QR code or app link). We can register the account to your email address, then you set a password with the password reset on emoncms.org or HeatpumpMonitor.org; the same login works on both. Accounts can't be merged without losing data, so please ask us before creating a new one.
 
-Once logged in, your API keys are under **My Account**, and on HeatpumpMonitor.org you can edit the system's details and make it public or private.
+Once logged in, your API keys are under **My Account**, and on HeatpumpMonitor.org you can edit the system's details and fill in the context form if you want to make the data public.
 
 ## Remote access and support
 

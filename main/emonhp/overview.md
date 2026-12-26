@@ -36,7 +36,7 @@ The emonHP reads the heat meter over M-Bus and the electricity meters over Modbu
 
 ## See how your heat pump is performing
 
-The My Heatpump dashboard shows system temperatures, heat output, electricity use and COP, from live readings down to individual heating cycles, and across years. Open it by scanning the QR code on the emonHP, or from **Apps > My Heatpump** on emoncms.org.
+The My Heatpump dashboard shows system temperatures, heat output, electricity use and COP, from live readings down to individual heating cycles, and across years. Open it by scanning the QR code on the emonHP, which opens your dashboard on HeatpumpMonitor.org, or from **Apps > My Heatpump** on emoncms.org.
 
 ```{image} img/myheatpump-year.jpg
 :width: 800px
@@ -55,7 +55,7 @@ This level of detail makes it easy to spot issues such as weather compensation s
 ## Share and compare on HeatpumpMonitor.org
 
 ```{tip}
-[HeatpumpMonitor.org](https://heatpumpmonitor.org) is our open community site for sharing real-world heat pump performance. Adding your emonHP system takes a few minutes and uses the same login as emoncms.org: see [HeatpumpMonitor.org](setup.md#heatpumpmonitororg).
+[HeatpumpMonitor.org](https://heatpumpmonitor.org) is our open community site for sharing real-world heat pump performance. You can also access your private emonHP dashboard here as well, the site uses the same login as emoncms.org: see [HeatpumpMonitor.org](setup.md#heatpumpmonitororg).
 ```
 
 Over 600 monitored systems share their data on HeatpumpMonitor.org. You can compare your system with others of the same make and model, size or installer, and filter by heat pump type, metering and data coverage.
