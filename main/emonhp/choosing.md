@@ -19,7 +19,7 @@ A single meter can cover multiple circuits within your chosen boundary, apart fr
 | 2 | Indoor control unit or circulation pump(s) on a separate circuit (e.g. NIBE, Samsung, Mitsubishi, or a secondary pump) |
 | 3 | Also a separately fed booster or immersion heater that you want counted (e.g. some Daikin and Viessmann units) |
 | 1 three-phase meter | Three-phase heat pump |
-| One per outdoor unit, plus one for shared controls or pumps: contact us | Cascade (two or more outdoor units) |
+| One per outdoor unit | Cascade (two or more outdoor units), plus one for shared controls or pumps: contact us |
 
 One shared meter on a multi-unit site only gives a combined COP.
 
