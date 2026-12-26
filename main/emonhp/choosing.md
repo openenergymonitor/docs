@@ -29,7 +29,9 @@ The standard meter is the SDM120 Modbus MID meter (45 A, single phase). We use t
 
 ## Which heat meter?
 
-Use an inline heat meter: clamp-on (ultrasonic strap-on) meters are not accurate enough for COP measurement. Size it from the heat pump's output and flow rate, keeping the pressure drop low (our recommended meters stay below about 0.5 m head):
+There is a wide range of class 2 heat meters to choose from, covering nominal flow rates from small domestic sizes up to much larger capacities, so a meter can be matched to the heat pump's design flow rate while keeping the pressure drop low.
+
+As a simple rule of thumb, select the meter by heat pump output:
 
 | Meter | Heat pump output |
 |---|---|
@@ -38,15 +40,17 @@ Use an inline heat meter: clamp-on (ultrasonic strap-on) meters are not accurate
 | Axioma DN32 | above 17 kW |
 | Sontex 789 DN20 (glycol) | up to about 7 kW, glycol systems |
 
-Hydraulic separation (a buffer or low-loss header) can allow a smaller meter on the heat pump side. Check the pressure drop at your design flow rate with the [heat meter pressure drop calculator](https://openenergymonitor.org/tools/heatmeter_pressure_drop).
+For a more nuanced approach, we have developed a [heat meter pressure drop calculator](https://openenergymonitor.org/tools/heatmeter_pressure_drop) that computes the pressure drop at your design flow rate across a range of meters, so you can compare the options directly rather than relying on the table above.
 
-If the hot water has its own outlet from the heat pump and you want it metered separately, add a second heat meter. Both can share the one M-Bus reader.
+Hydraulic separation (a buffer or low-loss header) can allow a smaller meter on the heat pump side.
+
+If the hot water has its own outlet from the heat pump and you want it metered separately, a second heat meter can be added. Both can share the one M-Bus reader.
 
 ### Glycol
 
 Glycol lowers the heat capacity of the fluid, so a standard heat meter, which assumes water, over-reads in a glycol system. If your system uses glycol, the meter must be calibrated for the exact glycol type and mix: tell us the brand and percentage before we ship (the Sontex 789 is our glycol option).
 
-Where you're still deciding, we suggest avoiding glycol: it lowers efficiency and costs more. Antifreeze valves on the outdoor pipework, together with the heat pump's own frost protection, usually protect against freezing.
+If you're still deciding, it's increasingly common not to use glycol: it lowers efficiency and costs more. Antifreeze valves on the outdoor pipework, together with the heat pump's own frost protection, usually offer sufficient protection against freezing, especially in locations that don't suffer from regular power outages and in warmer, milder parts of the UK.
 
 ## Fittings
 
