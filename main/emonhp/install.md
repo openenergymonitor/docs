@@ -1,7 +1,7 @@
 # Installation
 
 ```{warning}
-The emonHP and its meters are mains-powered and must be installed by a competent person in accordance with local electrical codes and regulations. Isolate the supply before starting any installation or maintenance work. Improper installation may result in serious injury, electric shock, fire or damage to property. OpenEnergyMonitor is not responsible for damage or injury from incorrect installation or unauthorised modifications.
+Installing and wiring the meters and sensors should be performed by a competent person in accordance with local electrical codes and regulations: this work takes place on or adjacent to mains voltage, and even the low-voltage M-Bus and Modbus data terminals sit alongside mains terminals on the meters themselves. Isolate the supply before starting any installation or maintenance work. Improper installation may result in serious injury, electric shock, fire or damage to property. OpenEnergyMonitor is not responsible for damage or injury from incorrect installation or unauthorised modifications.
 ```
 
 The kit arrives configured: each meter's M-Bus or Modbus ID is already set to match the emonHP. Install the parts as below; no software set-up is needed.
