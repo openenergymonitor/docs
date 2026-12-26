@@ -20,12 +20,6 @@ The emonHP runs its own copy of Emoncms, which you don't normally need: the data
 - Username: `emonhp`
 - Password: `emonhp`
 
-```{image} img/emonhp-login.jpg
-:width: 600px
-```
-
-*Figure: the emonHP local login page — unlike a standard emonPi, there is no "Forgot password?" or "Register" option.*
-
 ## Viewing your data
 
 The emonHP posts to the emoncms.org account named when the kit was ordered. Data logging on emoncms.org is included for 10 years.
