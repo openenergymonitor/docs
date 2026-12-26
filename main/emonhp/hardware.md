@@ -40,4 +40,12 @@ The board uses the same Raspberry Pi pins as the emonPi2, so the emonHP software
 
 ## Earlier kits
 
-emonHP kits supplied before February 2025 used an {doc}`emonPi2 </emonpi2/overview>` as the datalogger. It has the same Raspberry Pi pinout and runs the same emonHP software and emonHub configuration, so these guides apply to both. The emonPi2's own CT and voltage inputs are not used by the emonHP.
+The emonHP datalogger hardware has changed over the life of the kit:
+
+| Kits supplied | Datalogger |
+|---|---|
+| 2022 to July 2024 | emonBase, in a black enclosure |
+| July 2024 to February 2025 | {doc}`emonPi2 </emonpi2/overview>` |
+| February 2025 onwards | emonHP mini interface board, described above |
+
+The emonPi2 has the same Raspberry Pi pinout as the mini interface board and runs the same emonHP software and emonHub configuration, so these guides apply to both. The emonPi2's own CT and voltage inputs are not used by the emonHP.

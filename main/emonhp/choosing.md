@@ -68,7 +68,7 @@ The heat meter has flat-faced threaded ends and its temperature sensor needs a p
 
 ## Other options
 
-- **DHW status sensor**: included as standard. Kits bought before July 2024 can add it with the DHW status sensor retrofit kit.
+- **DHW status sensor**: included as standard. Kits bought before July 2024 can add it with the [DHW status sensor retrofit kit](https://shop.openenergymonitor.com/dhw-status-sensor-retrofit-for-emonhp-pre-july-2024/); kits bought from July 2024 onwards can add the [standard DHW status sensor](https://shop.openenergymonitor.com/dhw-status-sensor/).
 - **Indoor wireless temperature sensor** (emonTH): room temperature and humidity, shown on the dashboard. We can't read the heat pump's own room sensors.
 - **Hot water cylinder temperature sensor**.
 - **DIN enclosure** (2 or 4 module) for the electricity meters.
