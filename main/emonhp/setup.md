@@ -37,19 +37,21 @@ We add your system to [HeatpumpMonitor.org](https://heatpumpmonitor.org) as stan
 
 The system is private by default. To contribute it to the open dataset and show it on the public list, fill in the context form on HeatpumpMonitor.org and confirm that you agree to make the data public.
 
-HeatpumpMonitor.org uses local weather data for the outside temperature, so it won't exactly match the heat pump's own outdoor sensor. See the {doc}`HeatpumpMonitor.org introduction </heatpumpmonitor/introduction>`.
-
 ## Installers
 
-If you tell us when ordering that you're an installer, and give your HeatpumpMonitor.org username, we set the system up as a sub-account of yours, so you can see all your installs in one place. Existing systems can't be moved between accounts.
+If you tell us when ordering that you're an installer, and give your HeatpumpMonitor.org username, we can set the system up as a sub-account of your main admin account, so that you can see all your installs in one place.
 
-The householder can view the data through the QR code or app link without a login. If they want their own login, we can give them access to the system's account: contact us with the username.
+The householder can view the data through the QR code or app link without a login. If they want their own login, see [Moving in, or taking over from an installer](#moving-in-or-taking-over-from-an-installer) below: we confirm the request with you and check the details against the order before registering the account to the householder's email address. 
+
+If the householder would like their own login from the start, please give us their email address when ordering: we will register the account to it and send them a link to set their password.
 
 ## Moving in, or taking over from an installer
 
-If your installer set up the account and you'd like to log in yourself, contact us with the username (or the QR code or app link). We can register the account to your email address, then you set a password with the password reset on emoncms.org or HeatpumpMonitor.org; the same login works on both. Accounts can't be merged without losing data, so please ask us before creating a new one.
+If your installer set up the account and you'd like to log in yourself, please ask your installer to contact us to arrange the transfer. We will need your installer to confirm your email address, postcode and order number, that they are happy for the account to be transferred, and whether you would like them to retain access. We check these details against the order record before making any change.
 
-Once logged in, your API keys are under **My Account**, and on HeatpumpMonitor.org you can edit the system's details and fill in the context form if you want to make the data public.
+If you no longer have contact with your installer, please get in touch and we will try to contact them on your behalf, using the contact details we hold from the order.
+
+Once logged in on HeatpumpMonitor.org you can edit the system's details and fill in the context form if you want to make the data public.
 
 ## Remote access and support
 
