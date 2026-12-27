@@ -8,7 +8,7 @@ This guide is for the emonHP with USB M-Bus and RS485 readers. It applies to the
 
 ## How the emonHP image differs from emonSD
 
-The emonHP runs a standard emonSD image with a few changes. Updates, emoncms, emonHub and the backup module all work the same way.
+The emonHP runs a standard emonSD image with a few changes.
 
 | | emonHP image | Standard emonSD download |
 |---|---|---|
@@ -79,7 +79,7 @@ On first visit to the local Emoncms, register an account: the first account beco
 | `gpio` | `pin15` | DHW status input |
 | `sensors` | one per sensor | One-wire temperature sensors, e.g. hot water cylinder |
 
-Log each input you want to a feed, on emoncms.org, locally or both, using the default My Heatpump feed names so the app finds them: `heatpump_elec`, `heatpump_elec_kwh`, `heatpump_heat`, `heatpump_heat_kwh`, `heatpump_flowT`, `heatpump_returnT`, `heatpump_flowrate` and `heatpump_dhw`. The full list is on the {doc}`Apps page </emoncms/apps>`. Then add the **My Heatpump** app.
+Log each input you want to a feed, on emoncms.org, locally or both, using the default My Heatpump feed names so the app finds them: `heatpump_elec`, `heatpump_heat`, `heatpump_flowT`, `heatpump_returnT`, `heatpump_flowrate` and `heatpump_dhw`. The full list is on the {doc}`Apps page </emoncms/apps>`. Then add the **My Heatpump** app.
 
 ### 5. Optional: M-Bus tools from libmbus
 
