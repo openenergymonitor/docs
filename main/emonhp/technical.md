@@ -163,14 +163,45 @@ Wire it to the same M-Bus reader, give it a different M-Bus address and add a bl
 
 ### Pinning the reader by its serial number
 
-Matching readers by `ttyACM*` or USB ID is fine with one of each. If you add more USB serial devices, pin each interfacer to its reader's `/dev/serial/by-id/` path, which doesn't change between reboots. These usefulscripts do it for you, showing the change and keeping a backup of the old config before restarting emonHub:
+The default configuration finds the readers by `ttyACM*` or by USB ID. This usually works, but the port names can change between reboots, and any other USB serial device can be picked up by mistake. We recommend pinning each interfacer to its reader's `/dev/serial/by-id/` path, which includes the adapter's serial number and stays the same across reboots and USB ports. If you replace a reader, update the path to the new one's serial number.
+
+List the connected adapters:
 
 ```
-/opt/emoncms/modules/usefulscripts/mbus/set_emonhub_mbus_device.sh
-/opt/emoncms/modules/usefulscripts/modbus/set_emonhub_modbus_device.sh
+ls /dev/serial/by-id/
 ```
 
-They look for one Prolific M-Bus reader and the CH34x (`1a86`) RS485 reader respectively, and stop if they find none or more than one.
+For example:
+
+```
+usb-1a86_USB_Single_Serial_56D1092300-if00
+usb-Prolific_Technology_Inc._USB-Serial_Controller_DNDIb147612-if00-port0
+```
+
+The `1a86_USB_Single_Serial` entry is the RS485 (Modbus) reader and the `Prolific` entry is the M-Bus reader. If you have more than one of a type, unplug one and list them again to see which is which.
+
+In **Setup > EmonHub > Edit config**, set `device` in each interfacer's `[[[init_settings]]]` to the full path, and comment out the line it replaces:
+
+```
+    [[SDM120]]
+        Type = EmonHubMinimalModbusInterfacer
+        [[[init_settings]]]
+            device = /dev/serial/by-id/usb-1a86_USB_Single_Serial_56D1092300-if00
+            #device = /dev/ttyACM*
+            baud = 9600
+```
+
+```
+    [[MBUS]]
+        Type = EmonHubMBUSInterfacer
+        [[[init_settings]]]
+            device = /dev/serial/by-id/usb-Prolific_Technology_Inc._USB-Serial_Controller_DNDIb147612-if00-port0
+            #device_vid = 1659
+            #device_pid = 9123
+            baud = 2400
+```
+
+Save, then check **Setup > EmonHub > View log** for errors. Each reader needs its own interfacer, for example a second `[[SDM120_2]]` interfacer for a second RS485 reader.
 
 ## Meter tools
 
@@ -200,7 +231,7 @@ python3 mbus_scan.py
 | `mbus_request_data_5b.py`, `mbus_request_data_7b.py` | Request a data frame and print the decoded records, useful for seeing what a meter reports. Some meters (e.g. Sontex 789) switch between data modes with these: see [Extra config for Sontex 789 & Supercal5](https://docs.openenergymonitor.org/emonhub/emonhub-interfacers.html#extra-config-for-sontex-789-supercal5). |
 | `mbus_set_page.py` | Selects the data page on meters that have several. |
 | `mbus_app_reset.py` | Sends an application reset. |
-| `set_emonhub_mbus_device.sh` | Pins the `[[MBUS]]` interfacer to the reader's by-id path (see above). |
+| `set_emonhub_mbus_device.sh` | Pins the `[[MBUS]]` interfacer to the reader's by-id path, if only one adapter of that type is connected (see [above](#pinning-the-reader-by-its-serial-number)). |
 
 With libmbus installed, `mbus-serial-scan -b 2400 /dev/ttyUSB0` does the same as `mbus_scan.py`.
 
@@ -218,6 +249,6 @@ python3 sdm120_set_address.py
 |---|---|
 | `scan.py` | Looks for SDM120 meters at IDs 1 to 100 on `/dev/ttyACM0` at 9600 baud and prints each one's voltage. Edit `PORT` at the top if your reader is elsewhere. |
 | `sdm120_set_address.py` | Changes an SDM120's Modbus ID: asks for the port, current ID and new ID, checks the meter answers, asks for confirmation, then checks it answers at the new ID. If it doesn't, power-cycle the meter and scan again. |
-| `set_emonhub_modbus_device.sh` | Pins the Modbus interfacer(s) to the reader's by-id path (see above). |
+| `set_emonhub_modbus_device.sh` | Pins the Modbus interfacer(s) to the reader's by-id path, if only one adapter of that type is connected (see [above](#pinning-the-reader-by-its-serial-number)). |
 
 New SDM120 meters all ship with ID 1, so when you add a meter, connect it on its own first, change its ID, then connect it to the bus with the others. The ID can also be set with the SDM120's front button: see its user manual.
