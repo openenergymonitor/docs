@@ -84,11 +84,20 @@ On first visit to the local Emoncms, register an account: the first account beco
 | Node | Inputs | Source |
 |---|---|---|
 | `heatpump` | `electric_Power`, `electric_Energy` | SDM120 electricity meter |
-| `heatpump` | `heatmeter_...` (names depend on the meter: power, energy, flow and return temperatures, flow rate) | M-Bus heat meter |
+| `heatpump` | `heatmeter_Power`, `heatmeter_Energy`, `heatmeter_FlowT`, `heatmeter_ReturnT`, `heatmeter_FlowRate` (some meters send more) | M-Bus heat meter |
 | `gpio` | `pin15` | DHW status input |
 | `sensors` | one per sensor | One-wire temperature sensors, e.g. hot water cylinder |
 
-Log each input you want to a feed, on emoncms.org, locally or both, using the default My Heatpump feed names so the app finds them: `heatpump_elec`, `heatpump_heat`, `heatpump_flowT`, `heatpump_returnT`, `heatpump_flowrate` and `heatpump_dhw`. The full list is on the {doc}`Apps page </emoncms/apps>`. Then add the **My Heatpump** app.
+Set up the input processing and feeds with the emonHP device templates. Do this on each account that should log the data: emoncms.org, the local Emoncms, or both. On the **Inputs** page, click the cog icon on the node header, choose the template under **OpenEnergyMonitor > emonHP**, then click **Save & Initialize** (see {doc}`Devices </emoncms/devices>`):
+
+| Node | Template | Feeds created |
+|---|---|---|
+| `heatpump` | **1x electric, 1x heat**, or **2x electric, 1x heat** if you have a [second electricity meter](#adding-a-second-electricity-meter) | `heatpump_elec`, `heatpump_elec_kwh`, `heatpump_heat`, `heatpump_heat_kwh`, `heatpump_flowT`, `heatpump_returnT`, `heatpump_flowrate` |
+| `gpio` | **DHW Diverter digital** | `heatpump_dhw` |
+
+These are the default My Heatpump feed names, so the app finds them. The templates also convert the heat meter flow rate from m³/h to the l/min the app expects. If you set up the feeds by hand instead, add a ×16.67 scale before logging `heatmeter_FlowRate`. The 2x electric template adds the two meters together into `heatpump_elec` and `heatpump_elec_kwh`.
+
+The one-wire sensors have no template: log any you want to a feed by hand. The full list of feed names is on the {doc}`Apps page </emoncms/apps>`. Then add the **My Heatpump** app.
 
 ### 5. Optional: M-Bus tools from libmbus
 
@@ -136,7 +145,7 @@ Each meter needs its own Modbus ID (see [Meter tools](#meter-tools)). Add a seco
                     precision = 1, 3
 ```
 
-The inputs are `electric2_Power` and `electric2_Energy`. To include both meters in `heatpump_elec`, add one input to the other in the input processing (or log them separately and combine them with the post-processing module). Several SDM120 meters need emonHub 2.3.4 or later.
+The inputs are `electric2_Power` and `electric2_Energy`. To include both meters in `heatpump_elec`, use the **2x electric, 1x heat** device template (see [step 4](#4-set-up-emoncms-and-the-my-heatpump-app)), or log them separately and combine them with the post-processing module. Several SDM120 meters need emonHub 2.3.4 or later.
 
 ### Adding a second heat meter
 
