@@ -2,11 +2,11 @@
 
 Since February 2025, the emonHP datalogger has been a Raspberry Pi 4 fitted with the **emonHP mini interface board**, in the emonHP-branded aluminium enclosure. The board is open hardware: its KiCad design files, Gerbers and assembly files are on GitHub at [openenergymonitor/emonhp_v1](https://github.com/openenergymonitor/emonhp_v1).
 
-```{image} img/emonhp-mini-board.jpg
+```{image} img/emonhp-mini-board-render.png
 :width: 500px
 ```
 
-*The emonHP mini interface board v1.1 on its Raspberry Pi 4, with the OLED display fitted.*
+*The emonHP mini interface board v1.1 (render).*
 
 ## What's on the board
 
