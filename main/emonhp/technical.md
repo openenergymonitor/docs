@@ -17,7 +17,12 @@ The emonHP runs a standard emonSD image with a few changes.
 | Boot configuration (`config.txt`) | emonHP board (same as emonPi2): one-wire on GPIO17 | emonPi3 hardware: GPIO17 held low, one-wire on GPIO27 and GPIO22 |
 | M-Bus tools | `libmbus` built and installed (`mbus-serial-scan` and friends), and `~/emonhp-utils` | Not included (the usefulscripts M-Bus tools below are in both) |
 | Set up when we provision a kit | emoncms.org API key, meter addresses, local Emoncms login, remote support access | Nothing: you register your own local account |
-| Unchanged | emonSD version file and updates, hostname, SSH disabled until enabled, WiFi access point, emonPi LCD | |
+| emonPi LCD | `emonhp` branch: adds an "emonHP Data" page showing live heat pump power readings, OLED boot splash screen, faster display updates | Standard `stable` branch |
+| Unchanged | emonSD version file and updates, hostname, SSH disabled until enabled, WiFi access point | |
+
+```{note}
+Work is underway on the `unify-lcd` branch of emonPiLCD to auto-detect the heat pump node and switch LCD pages dynamically, which would remove the need for a separate `emonhp` branch.
+```
 
 Remote support access and our provisioning are only on kits we set up. On a self-built image we can still help on the forum, but we can't log in to check or fix it remotely.
 
