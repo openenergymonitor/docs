@@ -1,6 +1,6 @@
 # Technical guide: emonHP software
 
-The emonHP bundle comes pre-provisioned with remote support included: we aim to make it as hands-off an experience as possible. At the same time, the system is open source, and we'd like to support users who wish to get involved at a more technical level. This guide covers rebuilding from a standard emonSD image, changing the emonHub configuration, and setting meter addresses.
+The emonHP bundle comes pre-provisioned with remote support included: we aim to make it as easy to use as possible. At the same time, the system is open source, and we'd like to support users who wish to get involved at a more technical level. This guide covers rebuilding from a standard emonSD image, changing the emonHub configuration, and setting meter addresses.
 
 ```{note}
 This guide is for the emonHP with external USB M-Bus and RS485 readers. It applies to the current kit, built on the [emonHP mini interface board](hardware.md) since February 2025, and to earlier kits built on the emonPi2, which uses the same Raspberry Pi pins. You need SSH access (please contact us quoting your order ID for credentials) and should be comfortable editing configuration files on a Raspberry Pi.
