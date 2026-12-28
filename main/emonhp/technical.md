@@ -24,6 +24,10 @@ The emonHP runs a standard emonSD image with a few changes.
 Work is underway on the `unify-lcd` branch of emonPiLCD to auto-detect the heat pump node and switch LCD pages dynamically, which would remove the need for a separate `emonhp` branch.
 ```
 
+```{note}
+Most emonHP images use the standard emonSD version file notation (e.g. `emonSD-10Mar26`). Some earlier images used `emonHP-20Nov23`, which was not on the safe-update list. We have now added it. If you still see the "emonHP image cannot be updated" error, please let us know.
+```
+
 Remote support access and our provisioning are only on kits we set up. On a self-built image we can still help on the forum, but we can't log in to check or fix it remotely.
 
 ## Before you start: save your settings
